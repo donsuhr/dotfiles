@@ -21,7 +21,8 @@ return {
 				javascriptreact = jsFmt,
 				typescriptreact = jsFmt,
 				css = jsFmt,
-				go = { "goimports", "golines", "golangci-lint" },
+				-- single source of truth: formatters section of each project's .golangci.yml
+				go = { "golangci-lint" },
 				html = function(bufnr)
 					local filename = vim.api.nvim_buf_get_name(bufnr)
 					if filename:match("%.gohtml$") then
@@ -43,9 +44,14 @@ return {
 			},
 
 			formatters = {
-				golines = {
-					-- golines runs gofumpt internally
-					prepend_args = { "--max-len=100", "--base-formatter=gofumpt" },
+				["golangci-lint"] = {
+					-- config discovery walks up from cwd; nvim's cwd may be elsewhere
+					cwd = require("conform.util").root_file({
+						".golangci.yml",
+						".golangci.yaml",
+						".golangci.toml",
+						".golangci.json",
+					}),
 				},
 				prettier = {
 					cwd = require("conform.util").root_file({
