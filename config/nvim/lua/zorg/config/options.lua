@@ -43,6 +43,29 @@ opt.undolevels = 2000
 opt.updatetime = 750
 opt.exrc = true
 opt.wrap = false
+-- over SSH, send yanks to the local clipboard via OSC 52
+if vim.env.SSH_CONNECTION then
+	local osc52 = require("vim.ui.clipboard.osc52")
+	local cache = {}
+	local function copy(reg)
+		local send = osc52.copy(reg)
+		return function(lines, regtype)
+			cache[reg] = { lines, regtype }
+			send(lines)
+		end
+	end
+	-- paste only returns this session's yanks; not all terminals allow OSC 52 reads
+	local function paste(reg)
+		return function()
+			return cache[reg] or { { "" }, "v" }
+		end
+	end
+	vim.g.clipboard = {
+		name = "OSC 52 (copy only)",
+		copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+		paste = { ["+"] = paste("+"), ["*"] = paste("*") },
+	}
+end
 vim.schedule(function()
 	vim.o.clipboard = "unnamedplus"
 end)
