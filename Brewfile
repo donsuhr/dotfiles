@@ -5,6 +5,7 @@ brew "fzf"        # fzf-lua backend
 brew "ripgrep"    # fzf-lua live_grep, grug-far search/replace
 brew "git-delta"  # fzf-lua previewer (config/nvim/lua/zorg/lazy/fzf.lua)
 brew "tmux"       # config/nvim/lua/zorg/lazy/tmux-navigation.lua
+brew "tree-sitter-cli" # nvim-treesitter parser builds
 
 # Formatters/linters/LSP servers for nvim (gofumpt, stylua, prettierd,
 # golangci-lint, lua-language-server, etc.) are installed via Mason, not
