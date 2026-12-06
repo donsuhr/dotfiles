@@ -6,7 +6,7 @@ export LS_COLORS
 if [[ "${ITERM_PROFILE}" =~ dark ]]
 then
     export BAT_THEME="Nord"
-    export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=240"
+    export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#8C97AD"
   else
     export BAT_THEME="Monokai Extended Light"
     export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=188"
