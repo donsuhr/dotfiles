@@ -3,7 +3,7 @@ export ZSH=$HOME/.oh-my-zsh
 export BAT_THEME="Nord"
 export TERM=xterm-256color
 export COLORTERM=truecolor
-export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#8C97AD"
+export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#8c97ad"
 export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 export ZSH_AUTOSUGGEST_USE_ASYNC=true
 export DISABLE_AUTO_UPDATE="true" # use `omz update` instead
