@@ -85,7 +85,9 @@ cp -i ~/dotfiles/tmux/.tmux.conf-stub-mac ~/.tmux.conf
 
 ### git
 
-Config and global ignore (git reads `~/.config/git/` automatically):
+Config and global ignore (git reads `~/.config/git/` automatically). Link the
+files separately, not the folder: git can write a plaintext `credentials` file
+there, which would land in this repo.
 
 ```bash
 mkdir -p ~/.config/git
