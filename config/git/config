@@ -1,0 +1,41 @@
+[user]
+	name = Donald Suhr
+	email = git@donsuhr.com
+
+[init]
+	defaultBranch = main
+
+[core]
+	eol = lf
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[diff]
+	tool = vscode
+
+[difftool]
+	prompt = false
+
+[difftool "vscode"]
+	cmd = code --wait --diff "$LOCAL" "$REMOTE"
+
+[merge]
+	tool = vscode
+
+[mergetool]
+	prompt = false
+
+[mergetool "vscode"]
+	cmd = code --wait --merge "$REMOTE" "$LOCAL" "$BASE" "$MERGED"
+
+[include]
+	path = ~/.config/delta/themes.gitconfig
+
+[delta]
+	side-by-side = true
+	features = decorations mellow-barbet
+	icons = true
+	tabs = 2
+	; chameleon | mellow-barbet

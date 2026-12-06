@@ -85,10 +85,12 @@ cp -i ~/dotfiles/tmux/.tmux.conf-stub-mac ~/.tmux.conf
 
 ### git
 
-Global ignore file:
+Config and global ignore (git reads `~/.config/git/` automatically):
 
 ```bash
-git config --global core.excludesfile ~/dotfiles/.gitignore_global
+mkdir -p ~/.config/git
+ln -s ~/dotfiles/config/git/config ~/.config/git/config
+ln -s ~/dotfiles/config/git/ignore ~/.config/git/ignore
 ```
 
 ### delta

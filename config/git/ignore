@@ -1,7 +1,7 @@
 # https://gist.github.com/jacobtomlinson/aace65a6920e44348d501da5e13a5a17
-# An example global gitignore file
+# Global gitignore. Git reads ~/.config/git/ignore automatically.
 #
-# Run `git config --global core.excludesfile ~/dotfiles/.gitignore_global`
+# ln -s ~/dotfiles/config/git/ignore ~/.config/git/ignore
 
 # Compiled source #
 ###################
@@ -59,9 +59,5 @@ desktop.ini
 .iml
 *.sublime-workspace
 Session.vim
-
-# Intuit Workspace #
-**/ds--*
-.intuitgithookrc
 
 **/.claude/settings.local.json
